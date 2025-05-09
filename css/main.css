@@ -1,0 +1,971 @@
+html,
+body {
+   overflow-x: hidden;
+   overflow-y: hidden;
+}
+body {
+   display: flex;
+   font-family: "Source Sans 3", sans-serif;
+   flex-direction: column;
+   height: 100vh;
+   margin: 0;
+   -webkit-font-smoothing: antialiased;
+   -moz-osx-font-smoothing: grayscale;
+}
+input,
+button,
+textarea,
+select {
+   font-family: inherit;
+   font-weight: 500;
+}
+
+input::placeholder {
+   color: #aaa;
+   user-select: none;
+}
+.top-bar {
+   display: flex;
+   align-items: center;
+   padding: 10px;
+   background-color: #f8f4f4;
+   border: 1px solid #dcdcdc;
+}
+.top-bar .logo {
+   margin-right: auto;
+   font-optical-sizing: auto;
+   font-size: 30px;
+   color: #799ef5;
+   font-weight: 800;
+   font-style: normal;
+   padding-left: 20px;
+   user-select: none;
+}
+.top-bar .channel-name {
+   margin-left: 240px;
+   flex: 1;
+   text-align: left;
+   padding-right: 10px;
+}
+.top-bar .search-bar {
+   width: 150px;
+   margin-right: 290px;
+}
+.search-bar {
+   display: flex;
+   align-items: center;
+   background-color: white;
+   border: 1px solid #dcdcdc;
+   border-radius: 5px;
+   padding-left: 5px;
+   padding-right: 5px;
+   padding-top: 4px;
+   padding-bottom: 4px;
+   width: 150px; /* Adjust width as needed */
+}
+
+.search-bar i {
+   color: #888; /* Adjust icon color */
+   margin-right: 5px;
+   margin-left: 4px;
+}
+
+.search-bar input {
+   border: none;
+   outline: none;
+   width: 100%;
+}
+
+.top-bar .search-bar input {
+   width: 100%;
+   padding: 5px;
+   border-radius: 5px;
+   border: none;
+}
+.top-bar .icons {
+   display: flex;
+   align-items: center;
+   margin-right: 10px;
+}
+
+.top-bar .icons .bar-btn {
+   background: none;
+   border: none;
+   cursor: pointer;
+   font-size: 22px;
+   color: #9693b5;
+   height: 30px;
+   width: 30px;
+}
+
+.icons .bar-btn:hover {
+   background-color: #ddd;
+   border-radius: 5px;
+   color: #007bff;
+}
+
+.icons .bar-btn:hover i {
+   color: #007bff; /* Change the icon color on hover */
+}
+
+.top-bar .icons img {
+   width: 30px;
+   height: 30px;
+   border-radius: 20%;
+   margin-left: 20px;
+}
+
+.main-content {
+   display: flex;
+   flex: 1;
+}
+.sidebar {
+   position: relative;
+   width: 300px;
+   background-color: #f1f1f0;
+   padding-left: 10px;
+   overflow-y: auto;
+   color: #98a0a4;
+   font-size: 18px;
+   min-width: 300px;
+   user-select: none;
+}
+
+.scrollable-section {
+   max-height: 69vh;
+   overflow-y: auto;
+}
+
+/* Custom Scrollbar for Sidebar */
+.scrollable-section::-webkit-scrollbar {
+   width: 8px;
+}
+
+.scrollable-section::-webkit-scrollbar-track {
+   background: #f1f1f1;
+   border-radius: 10px;
+}
+
+.scrollable-section::-webkit-scrollbar-thumb {
+   background: #98a0a4;
+   border-radius: 10px;
+}
+
+.scrollable-section::-webkit-scrollbar-thumb:hover {
+   background: #4f4e4f;
+}
+
+.friends {
+   cursor: pointer;
+   padding: 5px;
+   margin-top: 10px;
+   font-weight: bold;
+   border-radius: 5px;
+   margin-bottom: 10px;
+}
+
+.friends i {
+   margin: 10px;
+}
+.friends:hover {
+   background-color: #ddd; /* Background color when hovered */
+   cursor: pointer; /* Change cursor to pointer */
+}
+
+.friends.selected {
+   color: #5e5f5e; /* Highlight Friends button */
+}
+
+.friends.selected i {
+   color: #98a0a4; /* Keep icon color unchanged */
+}
+
+.users {
+   width: 300px;
+   background-color: #f1f1f0;
+   padding: 10px;
+   overflow-y: auto;
+   color: #98a0a4;
+   font-size: 18px;
+}
+.users-header {
+   display: flex; /* Align children in a row */
+   justify-content: space-between; /* Push button to the far right */
+   align-items: center; /* Vertically center the text and icon */
+   font-weight: 800;
+   padding-bottom: 5px;
+   padding-right: 6px;
+}
+.users-header-btn {
+   background: none;
+   border: none;
+   font-size: 18px;
+   cursor: pointer;
+   padding: 5px;
+   color: #5e5f5e;
+   border-radius: 5px;
+}
+
+.users-header-btn:hover {
+   background-color: #ddd;
+   color: #007bff;
+}
+
+.users-list {
+   display: flex;
+   flex-direction: column; /* Stack users vertically */
+   gap: 5px; /* Adds spacing between users */
+   padding-left: 10px;
+}
+
+.users-list div {
+   display: flex;
+   align-items: center; /* Align items vertically */
+}
+.fa-circle {
+   color: #49bf56; /* Optional: Change icon color for online status */
+   font-size: 11px;
+   padding-right: 9px;
+}
+.user {
+   color: #5e5f5e;
+   font-weight: 500;
+}
+.content {
+   flex: 1;
+   display: flex;
+   flex-direction: column;
+   padding: 20px;
+   background-color: #f1f1f0;
+   min-width: 500px;
+}
+.channel-header {
+   padding: 10px;
+   font-weight: bold;
+   background-color: #e8f4ec;
+   border: 1px solid #dcdcdc;
+   border-top-left-radius: 10px;
+   border-top-right-radius: 10px;
+   border-bottom: 0;
+   font-size: 18px;
+}
+.dropdown {
+   cursor: pointer;
+   padding: 5px;
+   margin-top: 5px;
+   margin-bottom: 5px;
+   font-weight: bold;
+   border-radius: 5px; /* Make the borders rounded */
+}
+
+.dropdown:hover {
+   background-color: #ddd;
+}
+
+.dropdown-content {
+   display: none;
+   padding-left: 20px;
+}
+.dropdown-channel {
+   display: none;
+   padding-left: 20px;
+   color: #4f4e4f;
+}
+.channel {
+   padding: 5px;
+   cursor: pointer;
+   border-radius: 5px; /* Make the borders rounded */
+}
+
+.channel:hover {
+   background-color: #ddd;
+}
+
+.channel.selected {
+   background-color: white; /* White background for selected channel */
+   border-radius: 5px;
+   font-weight: bold; /* Optional: Make it stand out */
+}
+
+.messages::-webkit-scrollbar {
+   width: 8px; /* Width of the scrollbar */
+}
+
+.messages::-webkit-scrollbar-track {
+   background: #f1f1f1; /* Track color */
+   border-radius: 10px; /* Rounded corners */
+}
+
+.messages::-webkit-scrollbar-thumb {
+   background: #98a0a4; /* Scroll thumb color */
+   border-radius: 10px; /* Rounded corners */
+}
+
+.messages::-webkit-scrollbar-thumb:hover {
+   background: #4f4e4f; /* Color when hovered */
+}
+
+.messages {
+   border: 1px solid #ddd;
+   background-color: #ffffff;
+   padding: 10px;
+   height: 70vh; /* Fixed height for the message container */
+   overflow-y: auto; /* Enables vertical scrolling */
+   border-bottom-left-radius: 10px;
+   border-bottom-right-radius: 10px;
+   font-size: 17px;
+   display: flex;
+   flex-direction: column; /* Keeps messages stacked normally */
+   flex-grow: 1;
+}
+
+.message {
+   display: flex;
+   align-items: center;
+   padding: 5px;
+   position: relative;
+   border-bottom: 1px solid #ddd;
+}
+
+.message-timestamp {
+   font-size: 12px;
+   color: #888;
+   position: absolute;
+   right: 10px; /* Adjust if necessary */
+   bottom: 5px; /* Adjust for positioning */
+   white-space: nowrap;
+}
+
+.message img {
+   width: 40px;
+   height: 40px;
+   border-radius: 20%;
+   margin-right: 10px;
+}
+.message-content {
+   display: flex;
+   flex-direction: column;
+}
+.message strong {
+   display: block;
+}
+.message-input {
+   display: flex;
+   padding-top: 10px;
+}
+.message-input input {
+   flex: 1;
+   padding: 10px;
+   border: 1px solid #ddd;
+   border-radius: 5px;
+}
+.message-input button {
+   padding: 10px;
+   margin-left: 10px;
+   background-color: #007bff;
+   color: white;
+   border: none;
+   cursor: pointer;
+   border-radius: 5px;
+}
+
+.send {
+   width: 90px;
+}
+
+.send:hover {
+   background-color: #ffffff;
+   border: 1px solid #dcdcdc;
+}
+
+.send:hover i {
+   color: #087cfc;
+}
+
+.user-profile-box {
+   position: absolute;
+   bottom: 20px;
+   left: 22px;
+   background-color: #e8f4ec;
+   border-radius: 15px;
+   padding: 5px;
+   border: 1px solid #dcdcdc;
+   width: 270px;
+
+   display: flex;
+   flex-direction: column;
+   justify-content: flex-end; /* key: pin profile area to bottom */
+   gap: 10px;
+   transition: height 0.3s ease;
+}
+
+.user-profile-content {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+}
+
+.username {
+   font-size: 17px;
+   max-width: 100px; /* Set the max width as per your requirement */
+   white-space: nowrap; /* Prevent the text from wrapping to the next line */
+   overflow: hidden; /* Hide any overflowed text */
+   text-overflow: ellipsis; /* Display "..." when the text overflows */
+   display: inline-block; /* Ensures the text is treated as an inline block for the ellipsis to work */
+   color: #000000;
+}
+
+.profile {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   padding: 6px;
+   border-radius: 15px;
+}
+.profile:hover {
+   background-color: #ddd; /* Background color when hovered */
+   cursor: pointer; /* Change cursor to pointer */
+}
+
+.profile-icons {
+   display: flex;
+   gap: 4px;
+   margin-left: auto;
+}
+
+.user-profile-box .profile-icons i {
+   color: #9693b5;
+}
+
+.user-profile-box .profile-icons .profile-btn i:hover {
+   color: #007bff;
+}
+
+.profile-btn {
+   background: none;
+   border: none;
+   cursor: pointer;
+   font-size: 18px;
+   color: #5e5f5e;
+   height: 30px;
+   width: 30px;
+}
+.profile-btn:hover {
+   background-color: #ddd;
+   border-radius: 5px;
+   color: #007bff;
+}
+
+.profile-btn:hover i {
+   color: #007bff; /* Change the icon color on hover */
+}
+
+/* Profile window styling */
+.profile-window {
+   display: none; /* Hidden by default */
+   position: absolute;
+   bottom: 100px; /* Adjust the position above the profile box */
+   left: 22px;
+   background-color: #e8f4ec;
+   padding: 15px;
+   border: 1px solid #dcdcdc;
+   border-radius: 10px;
+   width: 250px;
+   z-index: 1000;
+}
+
+.profile-window-content {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+}
+
+.profile-window-pic {
+   width: 70px;
+   height: 70px;
+   border-radius: 50%;
+   border: 2px solid #ccc;
+   margin-bottom: 10px;
+   object-fit: cover; /* Prevents stretching and crops the image */
+   object-position: center; /* Centers the image */
+}
+
+.profile-window-username {
+   position: relative;
+   font-size: 18px;
+   margin-bottom: 15px;
+   color: #000;
+}
+
+.profile-window-btn {
+   width: 100%;
+   padding: 10px;
+   margin-bottom: 10px;
+   background-color: #007bff;
+   color: white;
+   border: none;
+   border-radius: 5px;
+   cursor: pointer;
+   font-size: 16px;
+}
+
+.profile-window-btn:hover {
+   background-color: #0056b3;
+}
+
+input:focus {
+   outline: none;
+   border: 1px solid #dcdcdc;
+   border-radius: 5px;
+}
+
+input.message-text {
+   border: 1px solid #dcdcdc;
+   border-radius: 5px;
+   font-size: 18px;
+}
+
+.friends-section {
+   margin: 0;
+   padding: 0;
+}
+.friends-header,
+.manage-servers-header {
+   display: flex;
+   flex-direction: column;
+   border-bottom: 1px solid #dcdcdc;
+   max-width: 1000px;
+   margin: 0;
+   padding-bottom: 10px;
+}
+
+.friends-title {
+   font-size: 22px;
+   font-weight: bold;
+   color: #5e5f5e;
+   margin-bottom: 3px; /* Reduce bottom margin */
+   margin: 0;
+   padding: 0;
+}
+
+.friends-subtitle {
+   font-size: 18px;
+   color: #5e5f5e;
+   margin: 0;
+   padding-bottom: 12px;
+}
+
+.friend-input-container {
+   display: flex;
+   width: 100%;
+   max-width: 1000px;
+   position: relative;
+}
+
+.channel-select {
+   margin-right: 10px;
+   width: 150px;
+   padding: 10px 15px;
+   border: 1px solid #dcdcdc;
+   border-radius: 10px;
+   font-size: 14px;
+   color: #aaa;
+}
+.channel-select option {
+   color: black; /* 🔥 Make actual dropdown list black */
+}
+
+#friend-username,
+#create-server-name,
+#delete-server-name {
+   width: 100%;
+   padding: 15px;
+   padding-right: 120px; /* Space for button */
+   border: 1px solid #dcdcdc;
+   border-radius: 10px;
+   font-size: 18px;
+}
+
+#create-channel-text {
+   width: 80%;
+   padding: 15px;
+   padding-right: 120px; /* Space for button */
+   border: 1px solid #dcdcdc;
+   border-radius: 10px;
+   font-size: 18px;
+}
+
+#delete-channel-text {
+   width: 80%;
+   padding: 15px;
+   padding-right: 120px; /* Space for button */
+   border: 1px solid #dcdcdc;
+   border-radius: 10px;
+   font-size: 18px;
+}
+
+#add-friend-btn,
+#create-server-btn,
+#delete-server-btn,
+#create-channel-btn,
+#delete-channel-btn {
+   position: absolute;
+   right: 10px;
+   top: 8px;
+   bottom: 8px;
+   border: 0px;
+   border-radius: 5px;
+   background-color: #7289da;
+   color: white;
+   padding: 10px 15px;
+   cursor: pointer;
+}
+
+#delete-server-btn {
+   background-color: #dc3545;
+}
+
+#delete-channel-btn {
+   background-color: #dc3545;
+}
+
+#add-friend-btn:hover,
+#create-server-btn:hover,
+#create-channel-btn:hover {
+   background-color: #5a6fb2;
+}
+
+#delete-server-btn:hover,
+#delete-channel-btn:hover {
+   background-color: #c20000;
+}
+
+/* Friend Sorting Buttons */
+.friends-sort {
+   display: flex;
+   gap: 10px;
+   margin-top: 20px;
+   user-select: none;
+}
+
+.sort-button {
+   padding: 8px 12px;
+   border: none;
+   cursor: pointer;
+   font-weight: 500;
+
+   border-radius: 5px;
+}
+
+.sort-button:hover {
+   background-color: #ddd;
+   border-radius: 5px;
+}
+
+.sort-button.selected {
+   background-color: #d6d6d6; /* White background for selected channel */
+   border-radius: 5px;
+}
+
+.friends-list {
+   margin-top: 15px;
+   max-height: 53vh;
+   overflow-y: auto; /* Enables vertical scrolling */
+   max-width: 1020px;
+}
+
+.friend-row {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   padding: 10px;
+   border-bottom: 1px solid #ddd;
+   border-radius: 5px;
+   margin-bottom: 5px;
+   max-width: 980px;
+}
+
+/* Custom scrollbar for better appearance */
+.friends-list::-webkit-scrollbar {
+   width: 8px;
+}
+
+.friends-list::-webkit-scrollbar-track {
+   background: #f1f1f1;
+   border-radius: 10px;
+}
+
+.friends-list::-webkit-scrollbar-thumb {
+   background: #98a0a4;
+   border-radius: 10px;
+}
+
+.friends-list::-webkit-scrollbar-thumb:hover {
+   background: #4f4e4f;
+}
+.profile-container {
+   position: relative;
+   display: flex;
+   align-items: center;
+   gap: 10px;
+}
+
+.profile-pic {
+   width: 40px;
+   height: 40px;
+   border: 2px solid #ccc;
+   border-radius: 50%; /* Makes it a circle */
+   object-fit: cover; /* Prevents stretching and crops the image */
+   object-position: center; /* Centers the image */
+   user-select: none;
+}
+
+.message-profile-pic {
+   object-fit: cover; /* Prevents stretching and crops the image */
+   object-position: center; /* Centers the image */
+   user-select: none;
+}
+
+.status-dot {
+   position: absolute;
+   bottom: 2px;
+   right: 2px;
+   width: 10px;
+   height: 10px;
+   border-radius: 50%;
+   border: 2px solid white;
+}
+
+.friend-username {
+   font-size: 18px;
+   font-weight: 600;
+   color: #5e5f5e;
+   flex-grow: 1;
+   padding-left: 10px;
+}
+
+.friend-actions {
+   display: flex;
+   gap: 8px;
+}
+
+.friend-btn {
+   background: none;
+   border: none;
+   cursor: pointer;
+   font-size: 18px;
+   color: #5e5f5e;
+   padding: 5px;
+   border-radius: 5px;
+}
+
+.friend-btn:hover {
+   background-color: #ddd;
+   color: #007bff;
+}
+
+.remove-btn {
+   color: #dc3545;
+}
+
+.error-message {
+   color: red;
+   font-size: 14px;
+   display: none; /* Hidden by default */
+   margin: 0;
+   margin-top: 10px;
+}
+
+.voice-users {
+   margin-left: 25px;
+   margin-top: 5px;
+}
+
+.voice-user {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   font-size: 14px;
+   margin-bottom: 4px;
+}
+
+.voice-user-pic {
+   width: 22px;
+   height: 22px;
+   border-radius: 50%;
+   object-fit: cover;
+}
+
+.voice-user-info {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   font-size: 14px;
+}
+
+.voice-username {
+   font-weight: 500;
+}
+
+.disconnect-btn {
+   background: none;
+   border: none;
+   cursor: pointer;
+   font-size: 16px;
+   color: #5e5f5e;
+   height: 30px;
+   width: 30px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   border-radius: 5px;
+   padding: 5px;
+   color: #dc3545;
+}
+
+.disconnect-btn:hover {
+   background-color: #ddd;
+   color: #007bff;
+}
+
+.voice-status {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   padding-left: 12px;
+}
+
+.voice-status-label {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   font-size: 14px;
+}
+
+.voice-status-text {
+   color: #4caf50; /* green for "Voice Connected" */
+   font-size: 16px;
+}
+
+#add-user-text {
+   border: none;
+   border-bottom: 1px solid #ccc;
+   background: transparent;
+   outline: none;
+   color: #333;
+   font-size: 14px;
+   padding-right: 10px;
+   margin-top: 3px;
+   flex: 1;
+   width: 165px;
+   max-width: 165px;
+   font-family: inherit;
+   font-weight: 500;
+}
+
+#add-user-text::placeholder {
+   color: #aaa;
+   font-weight: 500;
+}
+
+#send-add-user {
+   background: none;
+   border: none;
+   color: #9693b5;
+   cursor: pointer;
+   font-size: 16px;
+   height: 30px;
+   width: 30px;
+   margin-left: 15px;
+   border-radius: 5px;
+}
+
+#send-add-user:hover {
+   background-color: #ddd;
+   color: #007bff;
+}
+
+#send-add-user:hover {
+   color: #007bff;
+}
+
+.profile-btn.muted i {
+   color: #dc3545; /* red when muted or deafened */
+}
+
+/* Your existing hover effect */
+.profile-btn:hover {
+   background-color: #ddd;
+   border-radius: 5px;
+}
+
+.profile-btn:hover i {
+   color: #007bff;
+}
+
+.copied-popup {
+   position: absolute;
+   bottom: 100%; /* appear above the icon */
+   left: 50%;
+   transform: translateY(-5px); /* small upward offset */
+   background-color: rgba(76, 175, 80, 0.9);
+   color: white;
+   padding: 3px 8px;
+   font-size: 12px;
+   border-radius: 5px;
+   white-space: nowrap;
+   animation: fadeOut 2s forwards;
+   pointer-events: none;
+   user-select: none;
+   z-index: 100; /* make sure it's above everything */
+}
+
+#copy-username-btn {
+   cursor: pointer;
+   margin-left: 3px;
+   font-size: 11px;
+}
+
+#copy-username-btn:hover {
+   color: #5f5f5f;
+}
+
+/* Fadeout animation */
+@keyframes fadeOut {
+   0% {
+      opacity: 1;
+   }
+   80% {
+      opacity: 1;
+   }
+   100% {
+      opacity: 0;
+   }
+}
+
+.manage-servers {
+   cursor: pointer;
+   font-weight: bold;
+   padding: 5px;
+   border-radius: 5px;
+   margin-bottom: 10px;
+}
+
+.manage-servers i {
+   margin: 10px;
+}
+.manage-servers:hover {
+   background-color: #ddd; /* Background color when hovered */
+   cursor: pointer; /* Change cursor to pointer */
+}
+
+.manage-servers.selected {
+   color: #5e5f5e; /* Highlight Friends button */
+}
+
+.manage-servers.selected i {
+   color: #98a0a4; /* Keep icon color unchanged */
+}
+/* ============================
+   Channel Management Sections
+   ============================ */

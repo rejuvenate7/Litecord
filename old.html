@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Admin</title>
+      <script src="js/utils.js"></script>
+      <script src="https://cdn.socket.io/4.0.1/socket.io.min.js"></script>
+   </head>
+   <body>
+      <h2>Admin Tools</h2>
+      <div id="chat"></div>
+      <button onclick="test()">Add Data To Database</button>
+
+      <script>
+         function test() {
+            //sendPrivateMessage(2, 1, "HI my friend");
+            //createServer(2, "Divine");
+            //addUserToServer(1, 1);
+            //createChannel(1, "vc", "voice");
+            //sendChannelMessage(2, 1, "hey guys. this is the first message ever");
+
+            // add friends
+            //testData();
+            testData2();
+         }
+
+         async function testData() {
+            try {
+               // register first 5 users
+               await registerUser(
+                  "user1",
+                  "password",
+                  "https://media.discordapp.net/attachments/560149080987140126/1341634956648251482/957DB4CF-6592-44B0-B4A1-5CB45F1ADC2B.png?ex=67b75f2c&is=67b60dac&hm=099eb04fa06e313a4888a86a0c67c2aa2ec106526eee50e7b7f2effeb63aafc3&=&format=webp&quality=lossless&width=492&height=675"
+               );
+
+               await registerUser("geralt", "password", "https://source.boomplaymusic.com/buzzgroup2/M00/2D/A6/rBEeJGHFgLuAT3FBAAJUVh6MS4k69.jpeg");
+               await registerUser("sam", "password", "random_image_url");
+               await registerUser("kyle", "password", "random_image_url");
+               await registerUser("tommy", "password", "random_image_url");
+               await registerUser("user2", "password", "https://pbs.twimg.com/media/EWdNTFXXkAEYLWJ.jpg");
+               await registerUser("user3", "password", "https://pbs.twimg.com/media/EWdNTFXXkAEYLWJ.jpg");
+               await registerUser("user4", "password", "https://pbs.twimg.com/media/EWdNTFXXkAEYLWJ.jpg");
+               await registerUser("user5", "password", "https://pbs.twimg.com/media/EWdNTFXXkAEYLWJ.jpg");
+               await registerUser("user6", "password", "https://pbs.twimg.com/media/EWdNTFXXkAEYLWJ.jpg");
+               await registerUser("user7", "password", "https://pbs.twimg.com/media/EWdNTFXXkAEYLWJ.jpg");
+               await registerUser("user8", "password", "https://pbs.twimg.com/media/EWdNTFXXkAEYLWJ.jpg");
+               await registerUser("user9", "password", "https://pbs.twimg.com/media/EWdNTFXXkAEYLWJ.jpg");
+               await registerUser("user10", "password", "https://pbs.twimg.com/media/EWdNTFXXkAEYLWJ.jpg");
+               await registerUser("user11", "password", "https://pbs.twimg.com/media/EWdNTFXXkAEYLWJ.jpg");
+               await registerUser("user12", "password", "https://pbs.twimg.com/media/EWdNTFXXkAEYLWJ.jpg");
+               await registerUser("user13", "password", "https://pbs.twimg.com/media/EWdNTFXXkAEYLWJ.jpg");
+               await registerUser("user14", "password", "https://pbs.twimg.com/media/EWdNTFXXkAEYLWJ.jpg");
+
+               // add friends
+               await addFriends("geralt", "sam");
+               await addFriends("geralt", "kyle");
+               await addFriends("geralt", "tommy");
+
+               await addFriends("geralt", "user1");
+               await addFriends("geralt", "user2");
+               await addFriends("geralt", "user3");
+               await addFriends("geralt", "user4");
+               await addFriends("geralt", "user5");
+               await addFriends("geralt", "user6");
+               await addFriends("geralt", "user7");
+               await addFriends("geralt", "user8");
+               await addFriends("geralt", "user9");
+               await addFriends("geralt", "user10");
+               await addFriends("geralt", "user11");
+               await addFriends("geralt", "user12");
+               await addFriends("geralt", "user13");
+               await addFriends("geralt", "user14");
+
+               await addFriends("tommy", "sam");
+               await addFriends("tommy", "kyle");
+               await addFriends("sam", "kyle");
+
+               // create convo
+               //await createPrivateConversation(await getUserId("tommy"), await getUserId("sam"));
+               //await createPrivateConversation(await getUserId("geralt"), await getUserId("kyle"));
+
+               // send dms
+               await sendPrivateMessage(await getUserId("tommy"), await getUserId("sam"), "Hello good man");
+               await sendPrivateMessage(await getUserId("sam"), await getUserId("tommy"), "Hello good man2");
+               await sendPrivateMessage(await getUserId("sam"), await getUserId("tommy"), "Hello good man3");
+               await sendPrivateMessage(await getUserId("sam"), await getUserId("tommy"), "Hello good man4");
+               await sendPrivateMessage(await getUserId("sam"), await getUserId("tommy"), "Hello good man5");
+               await sendPrivateMessage(await getUserId("sam"), await getUserId("tommy"), "Hello good man6");
+               await sendPrivateMessage(await getUserId("sam"), await getUserId("tommy"), "Hello good man7");
+               await sendPrivateMessage(await getUserId("sam"), await getUserId("tommy"), "Hello good man8");
+               await sendPrivateMessage(await getUserId("sam"), await getUserId("tommy"), "Hello good man9");
+               await sendPrivateMessage(await getUserId("sam"), await getUserId("tommy"), "Hello good man10");
+               await sendPrivateMessage(await getUserId("sam"), await getUserId("tommy"), "Hello good man11");
+               await sendPrivateMessage(await getUserId("sam"), await getUserId("tommy"), "Hello good man12");
+               await sendPrivateMessage(await getUserId("sam"), await getUserId("tommy"), "Hello good man13");
+
+               await sendPrivateMessage(await getUserId("kyle"), await getUserId("geralt"), "Hey Geralt");
+               await sendPrivateMessage(await getUserId("kyle"), await getUserId("geralt"), "Hey Geralt2");
+               await sendPrivateMessage(await getUserId("kyle"), await getUserId("geralt"), "Hey Geralt3");
+               await sendPrivateMessage(await getUserId("kyle"), await getUserId("geralt"), "Hey Geralt4");
+               await sendPrivateMessage(await getUserId("kyle"), await getUserId("geralt"), "Hey Geralt5");
+               await sendPrivateMessage(await getUserId("kyle"), await getUserId("geralt"), "Hey Geralt6");
+               await sendPrivateMessage(await getUserId("kyle"), await getUserId("geralt"), "Hey Geralt7");
+               await sendPrivateMessage(await getUserId("kyle"), await getUserId("geralt"), "Hey Geralt8");
+               await sendPrivateMessage(await getUserId("kyle"), await getUserId("geralt"), "Hey Geralt9");
+               await sendPrivateMessage(await getUserId("kyle"), await getUserId("geralt"), "Hey Geralt");
+               await sendPrivateMessage(await getUserId("kyle"), await getUserId("geralt"), "Hey Geralt");
+               await sendPrivateMessage(await getUserId("kyle"), await getUserId("geralt"), "Hey Geralt");
+               await sendPrivateMessage(await getUserId("kyle"), await getUserId("geralt"), "Hey Geralt");
+               await sendPrivateMessage(await getUserId("kyle"), await getUserId("geralt"), "Hey Geralt");
+               await sendPrivateMessage(await getUserId("geralt"), await getUserId("kyle"), "bro what");
+
+               // create server
+               await createServer(await getUserId("tommy"), "the first server");
+
+               // add users to server
+               await addUserToServer(await getUserId("tommy"), 1); // server id is 1
+               await addUserToServer(await getUserId("geralt"), 1);
+               await addUserToServer(await getUserId("sam"), 1);
+               await addUserToServer(await getUserId("kyle"), 1);
+               await addUserToServer(await getUserId("user1"), 1);
+
+               // create channels
+               await createChannel(1, "general", "text");
+               await createChannel(1, "vc", "voice");
+
+               // send messages in server
+               await sendChannelMessage(await getUserId("geralt"), 1, "The first message"); // 1 is channel id
+               await sendChannelMessage(await getUserId("kyle"), 1, "The second message");
+               await sendChannelMessage(await getUserId("sam"), 1, "Hi");
+               await sendChannelMessage(await getUserId("sam"), 1, "Hi2");
+               await sendChannelMessage(await getUserId("sam"), 1, "Hi3");
+               await sendChannelMessage(await getUserId("sam"), 1, "Hi4");
+               await sendChannelMessage(await getUserId("sam"), 1, "Hi5");
+               await sendChannelMessage(await getUserId("sam"), 1, "Hi6");
+               await sendChannelMessage(await getUserId("sam"), 1, "Hi7");
+               await sendChannelMessage(await getUserId("sam"), 1, "Hi8");
+               await sendChannelMessage(await getUserId("sam"), 1, "Hi9");
+               await sendChannelMessage(await getUserId("sam"), 1, "Hi10");
+               await sendChannelMessage(await getUserId("sam"), 1, "Hi11");
+               await sendChannelMessage(await getUserId("sam"), 1, "Hi12");
+               await sendChannelMessage(await getUserId("sam"), 1, "Hi13");
+               await sendChannelMessage(await getUserId("sam"), 1, "Hi14");
+               await sendChannelMessage(await getUserId("sam"), 1, "Hi15");
+               await sendChannelMessage(await getUserId("sam"), 1, "Hi16");
+               await sendChannelMessage(await getUserId("sam"), 1, "Hi17");
+               await sendChannelMessage(await getUserId("sam"), 1, "Hi18");
+
+               await createChannel(1, "gen2", "text");
+               await createChannel(1, "memes", "text");
+               await createChannel(1, "staff-only", "text");
+
+               await sendFriendRequest("geralt", "kyle");
+               await console.log("done");
+            } catch (error) {
+               console.error("Error:", error);
+            }
+         }
+
+         async function testData2() {
+            try {
+               await addFriends("geralt", "user1");
+               await addFriends("geralt", "user2");
+               await addFriends("geralt", "user3");
+               await addFriends("geralt", "user4");
+               await addFriends("geralt", "user5");
+               await addFriends("geralt", "user6");
+               await addFriends("geralt", "user7");
+               await addFriends("geralt", "user8");
+               await addFriends("geralt", "user9");
+               await addFriends("geralt", "user10");
+               await addFriends("geralt", "user11");
+               await addFriends("geralt", "user12");
+               await addFriends("geralt", "user13");
+               await addFriends("geralt", "user14");
+               await console.log("done");
+            } catch (error) {
+               console.error("Error:", error);
+            }
+         }
+      </script>
+
+      <!--
+      <input type="text" id="messageInput" placeholder="Type a message" />
+      <button onclick="sendMessageToServer()">Send</button>
+      <script>
+         const socket = io("http://localhost:3000");
+         const channel_id = 1;
+
+         // Join the channel
+         socket.emit("joinChannel", channel_id);
+
+         // Fetch and display old messages
+         async function loadMessages() {
+            const response = await fetch("http://localhost/Server/php/get_messages.php?channel_id=" + channel_id);
+            const messages = await response.json();
+
+            messages.forEach((msg) => {
+               displayMessage(msg.username, msg.message, msg.timestamp);
+            });
+         }
+
+         // Function to display messages in chat
+         function displayMessage(username, message, timestamp) {
+            const chatDiv = document.getElementById("chat");
+            chatDiv.innerHTML += `<p><strong>${username}</strong> [${timestamp}]: ${message}</p>`;
+         }
+
+         // Send new message
+         function sendMessageToServer() {
+            const message = document.getElementById("messageInput").value;
+            socket.emit("sendMessageToServer", { user_id: 1, channel_id, message });
+            document.getElementById("messageInput").value = "";
+         }
+
+         // Receive new messages
+         socket.on("newMessage", (data) => {
+            displayMessage(`User ${data.user_id}`, data.message, new Date().toLocaleTimeString());
+         });
+
+         // Load messages when page loads
+         loadMessages();
+      </script>
+      -->
+   </body>
+</html>

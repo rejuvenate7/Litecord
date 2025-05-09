@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  
+  <title>Retro Page with Side GIFs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      background-color: #c0c0c0;
+      font-family: 'Press Start 2P', Tahoma, sans-serif;
+      color: black;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    #back-button {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 12px;
+      padding: 4px 8px;
+      background-color: #e0e0e0;
+      border: 2px outset #fff;
+      cursor: pointer;
+      z-index: 10;
+      font-family: Tahoma, sans-serif; /* Keep this button readable */
+    }
+
+    #back-button:hover {
+      background-color: #d0d0d0;
+    }
+
+    .side-gif {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 300px;
+      height: auto;
+      z-index: 1;
+    }
+
+    .side-gif.left {
+      left: 10px;
+    }
+
+    .side-gif.right {
+      right: 10px;
+    }
+
+    .window {
+      border: 2px solid #000;
+      background-color: #e0e0e0;
+      box-shadow: inset -1px -1px #fff, inset 1px 1px #808080;
+      width: 90%;
+      max-width: 1000px;
+      margin: 100px auto;
+      padding: 10px;
+      z-index: 2;
+    }
+
+    .title-bar {
+      background: linear-gradient(to right, #000080, #0000cd);
+      color: white;
+      padding: 4px 8px;
+      font-weight: bold;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .title-bar-buttons {
+      display: flex;
+      gap: 2px;
+    }
+
+    .title-bar-button {
+      width: 16px;
+      height: 16px;
+      background-color: #c0c0c0;
+      border: 1px solid #808080;
+      box-shadow: inset -1px -1px #fff, inset 1px 1px #808080;
+      font-size: 10px;
+      line-height: 14px;
+      text-align: center;
+      cursor: pointer;
+      font-family: Tahoma, sans-serif;
+    }
+
+    .columns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px;
+      justify-content: center;
+    }
+
+    .column {
+      flex: 1 1 250px;
+      min-width: 220px;
+      background-color: #fff;
+      border: 2px inset #808080;
+      padding: 10px;
+      box-shadow: inset 1px 1px #fff, inset -1px -1px #808080;
+      box-sizing: border-box;
+    }
+
+    .image-placeholder {
+      width: 100%;
+      height: 150px;
+      background-color: #aaa;
+      border: 2px outset #fff;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: white;
+      font-style: italic;
+    }
+
+    .column-text {
+      font-size: 15px;
+      word-wrap: break-word;
+    }
+
+    @media (max-width: 900px) {
+      .columns {
+        flex-direction: column;
+      }
+
+      .side-gif {
+        display: none; /* Hide side GIFs on mobile for space */
+      }
+    }
+    .column-image {
+  width: 100%;         /* fills the column width */
+  max-height: 150px;   /* keeps it from getting too tall */
+  object-fit: cover;   /* crops if image is taller than area */
+  border: 2px outset #fff;
+  margin-bottom: 10px;
+}
+.qa-section {
+  background-color: #fff;
+  border: 2px inset #808080;
+  box-shadow: inset 1px 1px #fff, inset -1px -1px #808080;
+  margin: 20px 10px;
+  padding: 10px;
+  width: calc(100% - 20px);
+  max-width: 980px;
+  box-sizing: border-box;
+}
+
+.qa-title-bar {
+  background: linear-gradient(to right, #000080, #0000cd);
+  color: white;
+  font-weight: bold;
+  padding: 5px 10px;
+  font-size: 14px;
+  margin-bottom: 10px;
+  box-shadow: inset -1px -1px #fff, inset 1px 1px #808080;
+}
+
+.qa-content p {
+  margin: 5px 0;
+  font-size: 14px;
+}
+.copy-text {
+  cursor: pointer;
+  color: blue;
+  text-decoration: underline;
+  user-select: text;
+}
+  </style>
+</head>
+<body>
+
+  <!-- Left GIF outside the window -->
+  <img class="side-gif left" src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExODE1aWl3dzFyMjFqNjFmOHh2N3E0MXJleDAyazAxeGpoenpsMzZrbyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/M8QvYfqLTG7cuheimL/giphy.gif" alt="Animated cat typing on a keyboard">
+
+  <!-- Right GIF outside the window -->
+  <img class="side-gif right" src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExenk4cGppeWdrOWQ2ZWVkODR6Yjcxb2FoaGFjcXpkdzNza3Q2NTIwZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/5t29Vdd0W2aIApeJYj/giphy.gif" alt="Animated smiley face dancing">
+
+  <!-- Back button -->
+  <button id="back-button" onclick="history.back()">← Go Back</button>
+
+  <!-- Main window -->
+  <div class="window">
+    <div class="title-bar">
+      <span>MEET THE DEVELOPERS</span>
+      <div class="title-bar-buttons">
+        <div class="title-bar-button">_</div>
+        <div class="title-bar-button">▢</div>
+        <div class="title-bar-button">X</div>
+      </div>
+    </div>
+
+    <div class="columns">
+      <!-- Column 1 -->
+      <div class="column">
+    <img src="sammmm.jpg" alt="Description" class="column-image">
+        <div class="column-text">
+          Samuel- An amazing designer and responsible for many features such as the server/channel creation and this lovely help page.
+        </div>
+      </div>
+
+      <!-- Column 2 -->
+      <div class="column">
+        <img src="tommy.png" alt="Description" class="column-image">
+        <div class="column-text">
+         Tommy- A tech whiz who can whip up just about any feature your heart desires in a jiffy! He was responsible for many of the backend elements and for killing many bugs
+        </div>
+      </div>
+
+      <!-- Column 3 -->
+      <div class="column">
+        <img src="kyle.png" alt="Description" class="column-image">
+        <div class="column-text">
+          Kyle- Cybersecurity master that excelled at getting voice chat to work, along with helping squashing bugs! Is also blue sometimes!
+        </div>
+     
+    </div>
+    <div class="qa-section">
+        <div class="qa-title-bar">Q & A - many answers by Samuel Bolster</div>
+        <div class="qa-content">
+          <p><strong>Q:</strong>What is the point of this page?  </p>
+          <p><strong>A:</strong>Well, dearest vistor, the point of this page is to answer any questions you may have!  </p> 
+          <br>
+          <p><strong>Q:</strong> What's with the old timey look? </p>
+          <p><strong>A:</strong> I just like the old style! </p> 
+          <br>
+          <p><strong>Q:</strong> So... what's the deal with Litecord?</p>
+          <p><strong>A:</strong> Well, it is a communication platform much like our competitor Discord (they are worse btw). You can create an account and customize your pfp, you can make friends, you can even make custom servers and invite anyone! Text your friends or call them! The choice is yours! </p>
+          <br>
+          <script>
+            function copyToClipboard(element) {
+              const text = element.textContent;
+              navigator.clipboard.writeText(text).then(() => {
+                alert("Copied to clipboard!");
+              }).catch(err => {
+                console.error("Copy failed", err);
+              });
+            }
+          </script>
+          <p><strong>Q:</strong>What do I do if I have any issues?  </p>
+          <p><strong>A:</strong>Just email me here at 
+            <span class="copy-text" onclick="copyToClipboard(this)">samuelworkworking@gmail.com</span>
+        </p>  
+        <br> 
+        <p><strong>Q:</strong> Will you answer every question? </p>
+        <p><strong>A:</strong>Of course! We are dedicated to making the user experience the best it can be! </p>    
+        <br> 
+        <p><strong>Q:</strong> Doesn't the name Litecord seem a bit derivative? </p>
+        <p><strong>A:</strong>...  </p> 
+             <br> 
+          <p><strong>Q:</strong>Are you single?  </p>
+          <p><strong>A:</strong> Okay! I think that wraps up our Q & A thanks for reading!!!!!!!! Bye!!!!!!!!!!! </p> 
+        </div>
+      </div>
+         
+</div>
+  </div>
+
+</body>
+</html>
