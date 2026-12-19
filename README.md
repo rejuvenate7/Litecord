@@ -2,6 +2,8 @@
 
 A discord inspired messaging web app
 
+<img width="955" height="455" alt="image" src="https://github.com/user-attachments/assets/1aeaaf6b-c41f-4868-89c7-197be8d5252d" />
+
 ## Requirements
 - XAMPP (Apache + MySQL)
 - Node.js (for running server.js)
